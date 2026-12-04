@@ -6,14 +6,14 @@
   <link rel="icon" href="/brand/meridian-labs-mark-rounded.svg" type="image/svg+xml">
   <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/brand/mark-180.png">
-  <title>Data APIs: SEO, Keywords, Facebook Ads, YouTube | Meridian Labs</title>
-  <meta name="description" content="Pay-per-result APIs: keyword volume, backlinks, competitor keywords, Facebook ads, YouTube transcripts, funding rounds and tenders.">
+  <title>Data APIs: SEO, Keywords, Backlinks, Facebook Ads | Meridian Labs</title>
+  <meta name="description" content="Pay-per-result APIs: keyword volume, backlinks, competitor keywords and Facebook ads.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://meridianlabssoftware.com/data-tools/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Meridian Labs">
-  <meta property="og:title" content="Data APIs: SEO, Keywords, Facebook Ads, YouTube | Meridian Labs">
-  <meta property="og:description" content="Pay-per-result APIs: keyword volume, backlinks, competitor keywords, Facebook ads, YouTube transcripts, funding rounds and tenders.">
+  <meta property="og:title" content="Data APIs: SEO, Keywords, Backlinks, Facebook Ads | Meridian Labs">
+  <meta property="og:description" content="Pay-per-result APIs: keyword volume, backlinks, competitor keywords and Facebook ads.">
   <meta property="og:url" content="https://meridianlabssoftware.com/data-tools/">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
@@ -106,75 +106,6 @@
           "price": "0.0005",
           "priceCurrency": "USD",
           "description": "per ad"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Meridian Labs",
-          "url": "https://meridianlabssoftware.com/"
-        }
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "item": {
-        "@type": "SoftwareApplication",
-        "name": "YouTube Transcript API & Scraper",
-        "url": "https://apify.com/meridianlabs/youtube-transcripts",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web",
-        "description": "Transcripts of YouTube videos and Shorts in the video's original language, as full text and timed segments, for AI pipelines, search and research.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0.003",
-          "priceCurrency": "USD",
-          "description": "per transcript"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Meridian Labs",
-          "url": "https://meridianlabssoftware.com/"
-        }
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
-      "item": {
-        "@type": "SoftwareApplication",
-        "name": "Startup Funding Rounds & Founders API: SEC Form D",
-        "url": "https://apify.com/meridianlabs/sec-form-d-funding-rounds",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web",
-        "description": "US startups that just raised money, from official SEC Form D filings, with founders and executives and a one-line summary per filing.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0.01",
-          "priceCurrency": "USD",
-          "description": "per filing"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Meridian Labs",
-          "url": "https://meridianlabssoftware.com/"
-        }
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "item": {
-        "@type": "SoftwareApplication",
-        "name": "TED Tenders & UK Find a Tender: Public Procurement",
-        "url": "https://apify.com/meridianlabs/eu-uk-tenders-scraper",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web",
-        "description": "Public tenders and contract awards from the EU's TED and the UK's Find a Tender, from their official APIs, with a plain-English summary per notice.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0.003",
-          "priceCurrency": "USD",
-          "description": "per notice"
         },
         "publisher": {
           "@type": "Organization",
@@ -317,7 +248,7 @@
 
   <p>Each tool is a hosted API: send a list, get one clean row per item back as JSON, CSV or Excel. You pay only for results, failed lookups are free, and Apify&rsquo;s free plan includes $5 of credit a month to try them.</p>
 
-  <p class="page-nav"><a href="#keyword-search-volume">Keyword volume</a><a href="#backlinks">Backlinks</a><a href="#competitor-keywords">Competitor keywords</a><a href="#facebook-ads">Facebook ads</a><a href="#youtube-transcripts">YouTube transcripts</a><a href="#funding-rounds">Funding rounds</a><a href="#tenders">Tenders</a><a href="#ai-agents">AI agents (MCP)</a></p>
+  <p class="page-nav"><a href="#keyword-search-volume">Keyword volume</a><a href="#backlinks">Backlinks</a><a href="#competitor-keywords">Competitor keywords</a><a href="#facebook-ads">Facebook ads</a><a href="#ai-agents">AI agents (MCP)</a></p>
 
   <hr>
   <section class="tool" id="keyword-search-volume">
@@ -448,96 +379,6 @@ for row in client.dataset(run.default_dataset_id).iterate_items():
     </ul>
   </section>
   <hr>
-  <section class="tool" id="youtube-transcripts">
-    <h3>YouTube Transcript API &amp; Scraper</h3>
-    <p class="lead">Transcripts of YouTube videos and Shorts in the video&#x27;s original language, as full text and timed segments, for AI pipelines, search and research.</p>
-    <ul>
-        <li>Full transcript text with word count, title and channel</li>
-        <li>Timestamps and timed segments if you want them</li>
-        <li>The original language by default, or the languages you ask for</li>
-        <li>Videos without captions, private or blocked videos are free</li>
-    </ul>
-    <p class="price">$3 per 1,000 transcripts ($0.003 each). Videos without captions are free.</p>
-    <p class="cta"><a href="https://apify.com/meridianlabs/youtube-transcripts">Open it on the Apify Store &rarr;</a></p>
-    <h4>Call it from Python</h4>
-    <pre><code>from apify_client import ApifyClient
-
-client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
-run = client.actor(&quot;meridianlabs/youtube-transcripts&quot;).call(run_input={
-    &quot;videos&quot;: [&quot;https://www.youtube.com/watch?v=arj7oStGLkU&quot;, &quot;https://youtu.be/jNQXAC9IVRw&quot;],
-})
-for row in client.dataset(run.default_dataset_id).iterate_items():
-    print(row[&quot;title&quot;], row[&quot;languageCode&quot;], row[&quot;wordCount&quot;])</code></pre>
-    <p class="note"><code>pip install apify-client</code> (3.x). Your token is in Apify Console &rarr; Settings &rarr; API &amp; Integrations. It also runs from JavaScript, Make, Zapier, n8n and Google Sheets.</p>
-    <h4>Ready-made examples</h4>
-    <ul class="examples">
-        <li><a href="https://apify.com/meridianlabs/youtube-transcripts/examples/youtube-transcript-api">Get YouTube transcripts as plain text for AI and search</a></li>
-        <li><a href="https://apify.com/meridianlabs/youtube-transcripts/examples/youtube-subtitles-with-timestamps">Download YouTube subtitles with timestamps</a></li>
-        <li><a href="https://apify.com/meridianlabs/youtube-transcripts/examples/youtube-shorts-transcripts">Get transcripts of YouTube Shorts</a></li>
-    </ul>
-  </section>
-  <hr>
-  <section class="tool" id="funding-rounds">
-    <h3>Startup Funding Rounds &amp; Founders API: SEC Form D</h3>
-    <p class="lead">US startups that just raised money, from official SEC Form D filings, with founders and executives and a one-line summary per filing.</p>
-    <ul>
-        <li>Company, amount raised and offered, investor count and first sale date</li>
-        <li>Founders and executives with title and city</li>
-        <li>Industry and location filters</li>
-        <li>A daily monitor mode that returns only new filings</li>
-    </ul>
-    <p class="price">$10 per 1,000 filings ($0.01 each).</p>
-    <p class="cta"><a href="https://apify.com/meridianlabs/sec-form-d-funding-rounds">Open it on the Apify Store &rarr;</a></p>
-    <h4>Call it from Python</h4>
-    <pre><code>from apify_client import ApifyClient
-
-client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
-run = client.actor(&quot;meridianlabs/sec-form-d-funding-rounds&quot;).call(run_input={
-    &quot;filedSince&quot;: &quot;7 days&quot;, &quot;maxFilings&quot;: 100, &quot;industries&quot;: [&quot;Technology&quot;], &quot;locations&quot;: [&quot;CA&quot;],
-})
-for row in client.dataset(run.default_dataset_id).iterate_items():
-    print(row[&quot;summary&quot;])</code></pre>
-    <p class="note"><code>pip install apify-client</code> (3.x). Your token is in Apify Console &rarr; Settings &rarr; API &amp; Integrations. It also runs from JavaScript, Make, Zapier, n8n and Google Sheets.</p>
-    <h4>Ready-made examples</h4>
-    <ul class="examples">
-        <li><a href="https://apify.com/meridianlabs/sec-form-d-funding-rounds/examples/recently-funded-tech-startups">Recently funded US tech startups this week</a></li>
-        <li><a href="https://apify.com/meridianlabs/sec-form-d-funding-rounds/examples/biotech-funding-rounds">Biotech and health care funding rounds</a></li>
-        <li><a href="https://apify.com/meridianlabs/sec-form-d-funding-rounds/examples/california-raises-over-5m">California companies raising $5M or more</a></li>
-        <li><a href="https://apify.com/meridianlabs/sec-form-d-funding-rounds/examples/daily-form-d-monitor">Daily new Form D filings monitor</a></li>
-        <li><a href="https://apify.com/meridianlabs/sec-form-d-funding-rounds/examples/recently-funded-startup-founders">Founders of startups that just raised</a></li>
-    </ul>
-  </section>
-  <hr>
-  <section class="tool" id="tenders">
-    <h3>TED Tenders &amp; UK Find a Tender: Public Procurement</h3>
-    <p class="lead">Public tenders and contract awards from the EU&#x27;s TED and the UK&#x27;s Find a Tender, from their official APIs, with a plain-English summary per notice.</p>
-    <ul>
-        <li>Buyer, CPV codes, value, deadline and winners</li>
-        <li>Keyword, CPV, country and value filters</li>
-        <li>EU and UK notices in one format</li>
-        <li>A daily monitor mode that returns only new notices</li>
-    </ul>
-    <p class="price">$3 per 1,000 notices ($0.003 each).</p>
-    <p class="cta"><a href="https://apify.com/meridianlabs/eu-uk-tenders-scraper">Open it on the Apify Store &rarr;</a></p>
-    <h4>Call it from Python</h4>
-    <pre><code>from apify_client import ApifyClient
-
-client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
-run = client.actor(&quot;meridianlabs/eu-uk-tenders-scraper&quot;).call(run_input={
-    &quot;keywords&quot;: [&quot;cleaning services&quot;], &quot;countries&quot;: [&quot;IE&quot;, &quot;UK&quot;], &quot;deadlineAfter&quot;: &quot;2026-10-05&quot;,
-})
-for row in client.dataset(run.default_dataset_id).iterate_items():
-    print(row[&quot;submission_deadline&quot;], row[&quot;summary&quot;], row[&quot;url&quot;])</code></pre>
-    <p class="note"><code>pip install apify-client</code> (3.x). Your token is in Apify Console &rarr; Settings &rarr; API &amp; Integrations. It also runs from JavaScript, Make, Zapier, n8n and Google Sheets.</p>
-    <h4>Ready-made examples</h4>
-    <ul class="examples">
-        <li><a href="https://apify.com/meridianlabs/eu-uk-tenders-scraper/examples/eu-it-software-tenders">Open EU tenders for IT and software</a></li>
-        <li><a href="https://apify.com/meridianlabs/eu-uk-tenders-scraper/examples/uk-construction-tenders">UK construction tenders from Find a Tender</a></li>
-        <li><a href="https://apify.com/meridianlabs/eu-uk-tenders-scraper/examples/public-contract-awards-germany">Public contract awards in Germany</a></li>
-        <li><a href="https://apify.com/meridianlabs/eu-uk-tenders-scraper/examples/daily-tender-alerts">Daily tender alerts: new EU and UK notices only</a></li>
-    </ul>
-  </section>
-  <hr>
 
   <section id="ai-agents">
     <h3>Use them from AI agents (MCP)</h3>
@@ -547,15 +388,12 @@ for row in client.dataset(run.default_dataset_id).iterate_items():
       <li><strong>Backlink Checker: Referring Domains &amp; Spam Score</strong><br><code>https://mcp.apify.com/?tools=meridianlabs/backlink-checker</code><br>MCP Registry: <code>com.meridianlabssoftware/backlink-checker</code></li>
       <li><strong>Competitor Keyword Research: Ranked Keywords API</strong><br><code>https://mcp.apify.com/?tools=meridianlabs/competitor-keywords</code><br>MCP Registry: <code>com.meridianlabssoftware/competitor-keywords</code></li>
       <li><strong>Facebook Ads Library Scraper: Meta Ad Library API</strong><br><code>https://mcp.apify.com/?tools=meridianlabs/facebook-ads-library-scraper</code></li>
-      <li><strong>YouTube Transcript API &amp; Scraper</strong><br><code>https://mcp.apify.com/?tools=meridianlabs/youtube-transcripts</code></li>
-      <li><strong>Startup Funding Rounds &amp; Founders API: SEC Form D</strong><br><code>https://mcp.apify.com/?tools=meridianlabs/sec-form-d-funding-rounds</code><br>MCP Registry: <code>com.meridianlabssoftware/sec-form-d-funding-rounds</code></li>
-      <li><strong>TED Tenders &amp; UK Find a Tender: Public Procurement</strong><br><code>https://mcp.apify.com/?tools=meridianlabs/eu-uk-tenders-scraper</code><br>MCP Registry: <code>com.meridianlabssoftware/eu-uk-tenders-scraper</code></li>
     </ul>
     <p class="note">The registry names are in the official <a href="https://registry.modelcontextprotocol.io/">MCP Registry</a>.</p>
   </section>
 
   <footer>
-    <p>Data source for Google Trends fields: Google Trends (<a href="https://www.google.com/trends">https://www.google.com/trends</a>). Not affiliated with or endorsed by Google, YouTube or Meta.</p>
+    <p>Data source for Google Trends fields: Google Trends (<a href="https://www.google.com/trends">https://www.google.com/trends</a>). Not affiliated with or endorsed by Google or Meta.</p>
     <p><strong>Meridian Labs</strong> &mdash; ABN <a href="https://abr.business.gov.au/ABN/View?abn=88792692097">88 792 692 097</a></p>
     <p>Contact: <a href="mailto:admin@meridianlabssoftware.com">admin@meridianlabssoftware.com</a></p>
     <p class="legal-links"><a href="/">Home</a> &middot; <a href="/privacy/">Privacy Policy</a> &middot; <a href="/terms/">Terms of Use</a></p>
