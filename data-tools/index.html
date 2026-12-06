@@ -7,13 +7,13 @@
   <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/brand/mark-180.png">
   <title>Data APIs: SEO, Keywords, Backlinks, Facebook Ads | Meridian Labs</title>
-  <meta name="description" content="Pay-per-result APIs: keyword volume, backlinks, competitor keywords and Facebook ads.">
+  <meta name="description" content="Pay-per-result APIs: keyword volume, backlinks and Facebook ads.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://meridianlabssoftware.com/data-tools/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Meridian Labs">
   <meta property="og:title" content="Data APIs: SEO, Keywords, Backlinks, Facebook Ads | Meridian Labs">
-  <meta property="og:description" content="Pay-per-result APIs: keyword volume, backlinks, competitor keywords and Facebook ads.">
+  <meta property="og:description" content="Pay-per-result APIs: keyword volume, backlinks and Facebook ads.">
   <meta property="og:url" content="https://meridianlabssoftware.com/data-tools/">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
@@ -71,29 +71,6 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "item": {
-        "@type": "SoftwareApplication",
-        "name": "Competitor Keyword Research: Ranked Keywords API",
-        "url": "https://apify.com/meridianlabs/competitor-keywords",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web",
-        "description": "Every keyword a website ranks for in Google, with position, ranking page, search volume and estimated traffic, plus its organic competitors and a plain-English summary per domain.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0.03",
-          "priceCurrency": "USD",
-          "description": "per domain; +$0.002 per ranked keyword or competitor row"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Meridian Labs",
-          "url": "https://meridianlabssoftware.com/"
-        }
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
       "item": {
         "@type": "SoftwareApplication",
         "name": "Facebook Ads Library Scraper: Meta Ad Library API",
@@ -248,7 +225,7 @@
 
   <p>Each tool is a hosted API: send a list, get one clean row per item back as JSON, CSV or Excel. You pay only for results, failed lookups are free, and Apify&rsquo;s free plan includes $5 of credit a month to try them.</p>
 
-  <p class="page-nav"><a href="#keyword-search-volume">Keyword volume</a><a href="#backlinks">Backlinks</a><a href="#competitor-keywords">Competitor keywords</a><a href="#facebook-ads">Facebook ads</a><a href="#ai-agents">AI agents (MCP)</a></p>
+  <p class="page-nav"><a href="#keyword-search-volume">Keyword volume</a><a href="#backlinks">Backlinks</a><a href="#facebook-ads">Facebook ads</a><a href="#ai-agents">AI agents (MCP)</a></p>
 
   <hr>
   <section class="tool" id="keyword-search-volume">
@@ -318,37 +295,6 @@ for row in client.dataset(run.default_dataset_id).iterate_items():
     </ul>
   </section>
   <hr>
-  <section class="tool" id="competitor-keywords">
-    <h3>Competitor Keyword Research: Ranked Keywords API</h3>
-    <p class="lead">Every keyword a website ranks for in Google, with position, ranking page, search volume and estimated traffic, plus its organic competitors and a plain-English summary per domain.</p>
-    <ul>
-        <li>Ranked keywords with position, ranking URL, search volume, CPC and intent</li>
-        <li>Estimated organic traffic per keyword and per domain</li>
-        <li>Organic competitors: the sites that rank for the same keywords</li>
-        <li>A plain-English summary per domain</li>
-    </ul>
-    <p class="price">$0.03 per domain, plus $2 per 1,000 ranked keywords and $2 per 1,000 competitor rows. Failed lookups are free.</p>
-    <p class="cta"><a href="https://apify.com/meridianlabs/competitor-keywords">Open it on the Apify Store &rarr;</a></p>
-    <h4>Call it from Python</h4>
-    <pre><code>from apify_client import ApifyClient
-
-client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
-run = client.actor(&quot;meridianlabs/competitor-keywords&quot;).call(run_input={
-    &quot;domains&quot;: [&quot;heathceramics.com&quot;], &quot;maxKeywordsPerDomain&quot;: 500, &quot;maxPosition&quot;: 10,
-})
-for row in client.dataset(run.default_dataset_id).iterate_items():
-    if row[&quot;rowType&quot;] == &quot;keyword&quot;:
-        print(row[&quot;keyword&quot;], row[&quot;position&quot;], row[&quot;searchVolume&quot;], row[&quot;url&quot;])</code></pre>
-    <p class="note"><code>pip install apify-client</code> (3.x). Your token is in Apify Console &rarr; Settings &rarr; API &amp; Integrations. It also runs from JavaScript, Make, Zapier, n8n and Google Sheets.</p>
-    <h4>Ready-made examples</h4>
-    <ul class="examples">
-        <li><a href="https://apify.com/meridianlabs/competitor-keywords/examples/competitor-ranked-keywords">See every keyword a competitor ranks for</a></li>
-        <li><a href="https://apify.com/meridianlabs/competitor-keywords/examples/find-organic-competitors">Find a website&#x27;s organic search competitors</a></li>
-        <li><a href="https://apify.com/meridianlabs/competitor-keywords/examples/striking-distance-keywords">Find keywords a site almost ranks on page one for</a></li>
-        <li><a href="https://apify.com/meridianlabs/competitor-keywords/examples/organic-traffic-checker">Estimate the organic search traffic of a list of sites</a></li>
-    </ul>
-  </section>
-  <hr>
   <section class="tool" id="facebook-ads">
     <h3>Facebook Ads Library Scraper: Meta Ad Library API</h3>
     <p class="lead">Every ad a competitor runs on Facebook and Instagram, from Meta&#x27;s public Ad Library, with how long each has run and a plain-English summary per advertiser.</p>
@@ -386,7 +332,6 @@ for row in client.dataset(run.default_dataset_id).iterate_items():
     <ul>
       <li><strong>Keyword Search Volume &amp; CPC API + Google Trends</strong><br><code>https://mcp.apify.com/?tools=meridianlabs/keyword-search-volume</code><br>MCP Registry: <code>com.meridianlabssoftware/keyword-search-volume</code></li>
       <li><strong>Backlink Checker: Referring Domains &amp; Spam Score</strong><br><code>https://mcp.apify.com/?tools=meridianlabs/backlink-checker</code><br>MCP Registry: <code>com.meridianlabssoftware/backlink-checker</code></li>
-      <li><strong>Competitor Keyword Research: Ranked Keywords API</strong><br><code>https://mcp.apify.com/?tools=meridianlabs/competitor-keywords</code><br>MCP Registry: <code>com.meridianlabssoftware/competitor-keywords</code></li>
       <li><strong>Facebook Ads Library Scraper: Meta Ad Library API</strong><br><code>https://mcp.apify.com/?tools=meridianlabs/facebook-ads-library-scraper</code></li>
     </ul>
     <p class="note">The registry names are in the official <a href="https://registry.modelcontextprotocol.io/">MCP Registry</a>.</p>
