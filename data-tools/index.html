@@ -6,14 +6,14 @@
   <link rel="icon" href="/brand/meridian-labs-mark-rounded.svg" type="image/svg+xml">
   <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/brand/mark-180.png">
-  <title>Data APIs: SEO, Keywords, Backlinks, Facebook Ads | Meridian Labs</title>
-  <meta name="description" content="Pay-per-result APIs: keyword volume, backlinks and Facebook ads.">
+  <title>Data APIs: SEO, Keywords, Backlinks, Facebook Ads, Podcast Transcription | Meridian Labs</title>
+  <meta name="description" content="Pay-per-result APIs: keyword volume, backlinks, Facebook ads and podcast transcription.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://meridianlabssoftware.com/data-tools/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Meridian Labs">
-  <meta property="og:title" content="Data APIs: SEO, Keywords, Backlinks, Facebook Ads | Meridian Labs">
-  <meta property="og:description" content="Pay-per-result APIs: keyword volume, backlinks and Facebook ads.">
+  <meta property="og:title" content="Data APIs: SEO, Keywords, Backlinks, Facebook Ads, Podcast Transcription | Meridian Labs">
+  <meta property="og:description" content="Pay-per-result APIs: keyword volume, backlinks, Facebook ads and podcast transcription.">
   <meta property="og:url" content="https://meridianlabssoftware.com/data-tools/">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
@@ -83,6 +83,29 @@
           "price": "0.0001",
           "priceCurrency": "USD",
           "description": "per ad"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Meridian Labs",
+          "url": "https://meridianlabssoftware.com/"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "SoftwareApplication",
+        "name": "Podcast Transcription & Audio to Text API",
+        "url": "https://apify.com/meridianlabs/podcast-transcriber",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "description": "Transcripts for podcast RSS feeds and MP3, M4A, WAV or MP4 links: plain text, timestamped segments and SRT or WebVTT subtitles.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0.003",
+          "priceCurrency": "USD",
+          "description": "per audio minute; $0.002 per episode taken from the feed's own transcript"
         },
         "publisher": {
           "@type": "Organization",
@@ -225,7 +248,7 @@
 
   <p>Each tool is a hosted API: send a list, get one clean row per item back as JSON, CSV or Excel. You pay only for results, failed lookups are free, and Apify&rsquo;s free plan includes $5 of credit a month to try them.</p>
 
-  <p class="page-nav"><a href="#keyword-search-volume">Keyword volume</a><a href="#backlinks">Backlinks</a><a href="#facebook-ads">Facebook ads</a><a href="#ai-agents">AI agents (MCP)</a></p>
+  <p class="page-nav"><a href="#keyword-search-volume">Keyword volume</a><a href="#backlinks">Backlinks</a><a href="#facebook-ads">Facebook ads</a><a href="#podcast-transcription">Podcast transcription</a><a href="#ai-agents">AI agents (MCP)</a></p>
 
   <hr>
   <section class="tool" id="keyword-search-volume">
@@ -325,6 +348,30 @@ for row in client.dataset(run.default_dataset_id).iterate_items():
     </ul>
   </section>
   <hr>
+  <section class="tool" id="podcast-transcription">
+    <h3>Podcast Transcription &amp; Audio to Text API</h3>
+    <p class="lead">Paste a podcast RSS feed or audio and video links and get a transcript per episode or file, with timestamps and ready-made subtitle files.</p>
+    <ul>
+        <li>A feed&rsquo;s newest episodes, its whole back catalogue, or only the episodes that came out since your last run</li>
+        <li>MP3, M4A, WAV and MP4 links, one transcript per file, in the language it is spoken in</li>
+        <li>Plain text, timestamped segments, SRT and WebVTT subtitles</li>
+        <li>Uses the feed&rsquo;s own transcript when it has one; optional AI summary with chapters and key quotes</li>
+    </ul>
+    <p class="price">$0.003 per audio minute ($0.18 an hour), with no start or per-file fee. Episodes taken from the feed&rsquo;s own transcript are $0.002 each. Silent files and links that fail are free.</p>
+    <p class="cta"><a href="https://apify.com/meridianlabs/podcast-transcriber">Open it on the Apify Store &rarr;</a></p>
+    <h4>Call it from Python</h4>
+    <pre><code>from apify_client import ApifyClient
+
+client = ApifyClient(&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;)
+run = client.actor(&quot;meridianlabs/podcast-transcriber&quot;).call(run_input={
+    &quot;links&quot;: [&quot;https://podnews.net/rss&quot;], &quot;maxEpisodesPerFeed&quot;: 3, &quot;outputFormats&quot;: [&quot;text&quot;, &quot;srt&quot;],
+})
+for row in client.dataset(run.default_dataset_id).iterate_items():
+    if row[&quot;status&quot;] == &quot;ok&quot;:
+        print(row[&quot;episodeTitle&quot;], row[&quot;durationSeconds&quot;], row[&quot;transcript&quot;][:80])</code></pre>
+    <p class="note"><code>pip install apify-client</code> (3.x). Your token is in Apify Console &rarr; Settings &rarr; API &amp; Integrations. It also runs from JavaScript, Make, Zapier, n8n and Google Sheets.</p>
+  </section>
+  <hr>
 
   <section id="ai-agents">
     <h3>Use them from AI agents (MCP)</h3>
@@ -333,6 +380,7 @@ for row in client.dataset(run.default_dataset_id).iterate_items():
       <li><strong>Keyword Search Volume &amp; CPC API + Google Trends</strong><br><code>https://mcp.apify.com/?tools=meridianlabs/keyword-search-volume</code><br>MCP Registry: <code>com.meridianlabssoftware/keyword-search-volume</code></li>
       <li><strong>Backlink Checker: Referring Domains &amp; Spam Score</strong><br><code>https://mcp.apify.com/?tools=meridianlabs/backlink-checker</code><br>MCP Registry: <code>com.meridianlabssoftware/backlink-checker</code></li>
       <li><strong>Facebook Ads Library Scraper: Meta Ad Library API</strong><br><code>https://mcp.apify.com/?tools=meridianlabs/facebook-ads-library-scraper</code></li>
+      <li><strong>Podcast Transcription &amp; Audio to Text API</strong><br><code>https://mcp.apify.com/?tools=meridianlabs/podcast-transcriber</code></li>
     </ul>
     <p class="note">The registry names are in the official <a href="https://registry.modelcontextprotocol.io/">MCP Registry</a>.</p>
   </section>
