@@ -171,7 +171,7 @@ footer a:hover{color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px;margin-top:56px}
 .tpl .tile{display:block;transition:transform .4s var(--ease)}.tpl:hover .tile{transform:translateY(-4px)}
 .tpl b{display:block;font-size:19px;font-weight:600;letter-spacing:-.015em;margin-top:16px}.tpl span.t{display:block;color:var(--mute);font-size:16px;line-height:1.5;margin-top:4px}
-.apanel{border-radius:32px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;padding:56px 56px 0;min-height:480px;margin-top:28px}
+.apanel{background:var(--warm);border-radius:32px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;padding:56px 56px 0;min-height:480px;margin-top:28px}
 .apanel .t{padding-bottom:56px;align-self:center}
 .apanel .ic{width:76px;height:76px;border-radius:19px;margin-bottom:24px}
 .apanel h2{font-size:44px}.apanel p{font-size:19px;margin-top:12px;max-width:380px}
