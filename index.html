@@ -1,160 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Meridian Labs makes free Framer website templates for small businesses and freelancers, plus a couple of small apps.">
-  <meta name="robots" content="index, follow">
-  <meta name="google-site-verification" content="0o3uKlZGxLOutH1jjDZY_NyFTovdOxPVd10hVpQAnfQ" />
-  <link rel="icon" href="/brand/meridian-labs-mark-rounded.svg" type="image/svg+xml">
-  <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/brand/mark-180.png">
-  <title>Meridian Labs</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 64px 24px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      line-height: 1.6;
-      color: #1a1a1a;
-      font-size: 17px;
-    }
-    h1 {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 42px;
-      font-weight: 700;
-      color: #000;
-      margin: 0 0 12px 0;
-      letter-spacing: -0.02em;
-    }
-    h1 .mark {
-      width: 48px;
-      height: 48px;
-      flex: none;
-    }
-    .tagline {
-      font-size: 20px;
-      color: #595959;
-      margin: 0 0 40px 0;
-    }
-    p {
-      margin: 0 0 16px 0;
-    }
-    h2 {
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #595959;
-      margin: 56px 0 16px 0;
-    }
-    .product {
-      display: block;
-      padding: 20px 24px;
-      margin: 0 0 12px 0;
-      border: 1px solid #e0e0e0;
-      border-radius: 8px;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .product:hover {
-      border-color: #3030F1;
-      transform: translateY(-1px);
-    }
-    .product strong {
-      display: block;
-      font-size: 18px;
-      color: #000;
-      margin-bottom: 4px;
-      font-weight: 600;
-    }
-    .product .desc {
-      color: #595959;
-      font-size: 15px;
-    }
-    .product.static:hover {
-      border-color: #e0e0e0;
-      transform: none;
-    }
-    .product .arrow {
-      color: #3030F1;
-      font-weight: 500;
-      margin-left: 4px;
-    }
-    a {
-      color: #3030F1;
-    }
-    footer {
-      margin-top: 72px;
-      padding-top: 24px;
-      border-top: 1px solid #e0e0e0;
-      color: #595959;
-      font-size: 14px;
-    }
-    footer p {
-      margin: 0 0 6px 0;
-      color: #595959;
-    }
-    footer a {
-      color: #595959;
-      text-decoration: underline;
-    }
-    footer a:hover {
-      color: #3030F1;
-    }
-    footer .legal-links {
-      margin-top: 12px;
-    }
-    @media (max-width: 600px) {
-      body { padding: 40px 20px; }
-      h1 { font-size: 34px; }
-      h1 .mark { width: 40px; height: 40px; }
-      .tagline { font-size: 18px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian Labs · Websites, templates and apps, made in Sydney</title>
+<meta name="description" content="Meridian Labs makes websites for local businesses for A$490 including GST, free Framer templates, and apps. Sydney, Australia.">
+<meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="0o3uKlZGxLOutH1jjDZY_NyFTovdOxPVd10hVpQAnfQ" />
+<link rel="canonical" href="https://meridianlabssoftware.com/">
+<meta property="og:title" content="Meridian Labs · Websites, templates and apps, made in Sydney">
+<meta property="og:description" content="Meridian Labs makes websites for local businesses for A$490 including GST, free Framer templates, and apps. Sydney, Australia.">
+<meta property="og:url" content="https://meridianlabssoftware.com/">
+<meta property="og:image" content="https://meridianlabssoftware.com/brand/mark-1024.png">
+<link rel="icon" href="/brand/meridian-labs-mark-rounded.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/brand/mark-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/studio/site.css">
 </head>
 <body>
-  <main>
-  <h1><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="22" fill="#0E1520"/><path fill="#F2AC3D" d="M22 74L22 54C22 45.025 29.275 37.75 38.25 37.75C47.225 37.75 54.5 45.025 54.5 54L54.5 74L45.5 74L45.5 54C45.5 49.996 42.254 46.75 38.25 46.75C34.246 46.75 31 49.996 31 54L31 74ZM45.5 74L45.5 54C45.5 45.025 52.775 37.75 61.75 37.75C70.725 37.75 78 45.025 78 54L78 74L69 74L69 54C69 49.996 65.754 46.75 61.75 46.75C57.746 46.75 54.5 49.996 54.5 54L54.5 74Z"/><circle fill="#F2AC3D" cx="50" cy="28" r="6"/></svg>Meridian Labs</h1>
-  <p class="tagline">Website templates and small apps, made carefully.</p>
-
-  <p>I&rsquo;m a solo developer in Sydney. Most of my time goes into Framer website templates for small businesses and freelancers who want a good site without starting from a blank page. I also make a couple of small apps.</p>
-
-  <h2>Website templates</h2>
-  <a class="product" href="https://www.framer.com/@meridianlabs/">
-    <strong>Free Framer templates</strong>
-    <span class="desc">Sites for trades, therapists, video editors, designers and other small businesses. Each one runs on Framer&rsquo;s Basic plan and comes with a step-by-step guide to getting it live.<span class="arrow"> &rarr;</span></span>
-  </a>
-
-  <a class="product" href="https://template-setup.framer.website/templates">
-    <strong>Rather have it set up for you?</strong>
-    <span class="desc">Pick a template, send your details, and it&rsquo;s set up and published on your own domain. US$349, paid once.<span class="arrow"> &rarr;</span></span>
-  </a>
-
-  <h2>Apps</h2>
-  <a class="product" href="/summit/">
-    <strong>Summit</strong>
-    <span class="desc">A mobile app for building healthier habits and breaking unwanted patterns.<span class="arrow"> &rarr;</span></span>
-  </a>
-
-  <a class="product" href="https://brokemap.com.au">
-    <strong>BrokeMap</strong>
-    <span class="desc">Cheap meals around Sydney. Find somewhere to eat for $15 or less, and add the ones you find.<span class="arrow"> &rarr;</span></span>
-  </a>
-
-  </main>
-
-  <footer>
-    <p><strong>Meridian Labs</strong> &mdash; ABN <a href="https://abr.business.gov.au/ABN/View?abn=88792692097">88 792 692 097</a></p>
-    <p>Postal address: PO Box 64, AUBURN NSW 1835</p>
-    <p>Contact: <a href="mailto:admin@meridianlabssoftware.com">admin@meridianlabssoftware.com</a></p>
-    <p class="legal-links"><a href="/privacy/">Privacy Policy</a> &middot; <a href="/terms/">Terms of Use</a></p>
-  </footer>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="/"><img src="/brand/meridian-labs-mark-rounded.svg" alt="" width="28" height="28">Meridian Labs</a>
+  <nav class="links" aria-label="Main"><a href="/websites/">Websites</a><a href="/templates/">Templates</a><a href="/apps/">Apps</a></nav>
+  <a class="btn navy" href="/websites/">Website for A$490</a>
+  <details class="menu"><summary>Menu</summary><nav class="sheet" aria-label="Main"><a href="/websites/">Websites <span>A$490</span></a><a href="/templates/">Templates <span>Free</span></a><a href="/apps/">Apps <span>3 apps</span></a></nav></details>
+</header>
+<main id="main" class="wrap">
+<div class="split">
+  <div class="head">
+    <h1>Websites, templates and apps, made in Sydney.</h1>
+    <div class="cta"><a class="btn navy" href="/websites/">Get a website →</a><a class="btn line" href="mailto:admin@meridianlabssoftware.com">Email us</a></div>
+    <p class="reg">Meridian Labs · ABN 88 792 692 097</p>
+  </div>
+  <div class="index">
+    <section class="entry">
+      <div class="eh"><h2>A new website for your business</h2><p class="val">A$490 <small>including GST, paid once</small></p></div>
+      <p>You see a preview before you pay. What goes on it depends on what you do.</p>
+      <div class="kinds"><div class="kind"><div class="tile"><img src="/studio/img/kitchen-desktop.jpg" width="1200" height="750" alt="Example website for a made-up kitchen and bathroom renovator"></div><div><h3>Kitchens and renovations</h3><p>Photo galleries of finished jobs, and a quote request people can send any time.</p></div></div><div class="kind"><div class="tile"><img src="/studio/img/blinds-desktop.jpg" width="1200" height="750" alt="Example website for a made-up blinds and shutters business" loading=lazy></div><div><h3>Blinds and shutters</h3><p>Every product shown with photos, and a way to book a measure and quote.</p></div></div><div class="kind"><div class="tile"><img src="/studio/img/pilates-desktop.jpg" width="1200" height="750" alt="Example website for a made-up pilates and yoga studio" loading=lazy></div><div><h3>Pilates and yoga</h3><p>Your timetable and classes up front, linked to the booking tool you already use.</p></div></div></div>
+      <p class="cap">Example designs. The businesses are made up. We also build for electricians, air conditioning and other local businesses.</p>
+      <a class="btn navy" href="/websites/">See what’s included →</a>
+    </section>
+    <section class="entry">
+      <div class="eh"><h2>Framer templates</h2><p class="val">Free <small>setup from US$349</small></p></div>
+      <p>More than 700 sites have been started from our templates on the Framer Marketplace.</p>
+      <div class="mosaic">
+        <div class="tile"><img src="/studio/img/elmsworth.jpg" width="1000" height="625" alt="Elmsworth Interiors template, an interior design studio site" loading=lazy></div>
+        <div class="tile"><img src="/studio/img/picturelock.jpg" width="1000" height="625" alt="Picturelock template, a video editor portfolio" loading=lazy></div>
+        <div class="tile"><img src="/studio/img/talia.jpg" width="1000" height="625" alt="Talia Amaro template, a wedding videographer site" loading=lazy></div>
+      </div>
+      <a class="btn line" href="/templates/">See the templates →</a>
+    </section>
+    <section class="entry">
+      <div class="eh"><h2>Apps</h2></div>
+      <a class="app" href="/easeoff/"><img src="/studio/img/icon-easeoff.jpg" width="180" height="180" alt="" loading=lazy><div><b>Easeoff</b><span>Quit vaping and nicotine pouches, one step at a time.</span></div><small>App Store, Google Play</small><i aria-hidden="true">→</i></a>
+      <a class="app" href="https://brokemap.com.au"><img src="/studio/img/icon-brokemap.jpg" width="180" height="180" alt="" loading=lazy><div><b>BrokeMap</b><span>Cheap meals around Sydney.</span></div><small>brokemap.com.au, App Store</small><i aria-hidden="true">→</i></a>
+      <a class="app" href="/summit/"><img src="/studio/img/icon-summit.jpg" width="180" height="180" alt="" loading=lazy><div><b>Summit</b><span>Build healthier habits. Break unwanted patterns.</span></div><small>App Store, Google Play</small><i aria-hidden="true">→</i></a>
+      <a class="btn line" href="/apps/">All apps →</a>
+    </section>
+  </div>
+</div>
+<div class="end dark"><h2>See your new website before you pay.</h2><div><p>Tell us what your business does. We reply within one business day.</p><div class="cta"><a class="btn amber" href="/websites/#start">Get started →</a><a class="btn linelight" href="mailto:admin@meridianlabssoftware.com">Email us</a></div></div></div>
+</main>
+<div class="wrap">
+<footer>
+  <div><a class="brand" href="/"><img src="/brand/meridian-labs-mark-rounded.svg" alt="" width="28" height="28">Meridian Labs</a>
+    <p>Sydney, Australia<br>ABN 88 792 692 097<br>PO Box 64, Auburn NSW 1835</p></div>
+  <div><b>What we make</b><ul><li><a href="/websites/">Websites</a></li><li><a href="/templates/">Framer templates</a></li><li><a href="/apps/">Apps</a></li><li><a href="/data-tools/">Data tools for developers</a></li></ul></div>
+  <div><b>Apps</b><ul><li><a href="/easeoff/">Easeoff</a></li><li><a href="https://brokemap.com.au">BrokeMap</a></li><li><a href="/summit/">Summit</a></li></ul></div>
+  <div><b>Contact</b><ul><li><a href="mailto:admin@meridianlabssoftware.com">admin@meridianlabssoftware.com</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Site terms</a></li></ul></div>
+</footer>
+</div>
+<script>document.addEventListener('click',function(e){var m=document.querySelector('.menu');if(m&&m.open&&!m.contains(e.target))m.open=false});document.addEventListener('keydown',function(e){var m=document.querySelector('.menu');if(e.key==='Escape'&&m&&m.open){m.open=false;m.querySelector('summary').focus()}});</script>
 </body>
 </html>
