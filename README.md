@@ -15,5 +15,9 @@ The Meridian Labs website. Published by **GitHub Pages** from the `main` branch 
 - `/brand/` holds the logo (option A "Arches", chosen 17 Nov 2026): SVG masters, PNG sizes, favicon. `/favicon.ico` and `/bimi/meridian-labs.svg` are built from it.
 - `/`, `/websites/`, `/templates/` and `/apps/` share `/studio/site.css` and `/studio/img/` (25 Dec 2026, same family as the Framer
   studio page). They are written by `~/side-income-research/framer/setup-offer/site-uplift/main-site-2026-12-25/build.py`; change that, not the pages.
+- The app, privacy, terms, data tools and 404 pages share the same look. `old.py` in that folder wraps the words from commit bdeebcb: to change
+  their words, edit there. Order: `build.py`, `old.py`, `compare.py` (words, links and ids kept), `check.mjs`, `form-check.mjs`.
+- The font is served from `/studio/fonts/` (Manrope, licence beside it), so no page calls Google Fonts.
+- The form on `/websites/` is the Framer page `/website-enquiry` (project 51Vli3McvQ69BkMLdR9i) in a frame. If it can't load, people get an email button.
 - `/easeoff/` and `/bookpuff/` hold app privacy, terms and delete-account pages the stores link to: never move them.
 - The accessibility audit pages were removed on 25 Dec 2026 (work stopped 8 Oct).
